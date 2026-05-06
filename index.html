@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光回線 無料診断</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f5f5f5; }
+.container { max-width:600px; margin:auto; background:#fff; padding:20px; }
+h1 { font-size:24px; text-align:center; }
+.sub { text-align:center; color:#666; margin-bottom:20px; }
+.question { margin:20px 0; }
+button { width:100%; padding:15px; margin:10px 0; font-size:16px; background:#007bff; color:#fff; border:none; border-radius:5px; }
+.result { display:none; }
+.line-btn { background:#06C755; font-size:18px; }
+.badge { background:#ff4444; color:#fff; padding:5px 10px; font-size:12px; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>最短1分！あなたに最適な光回線診断</h1>
+<p class="sub">完全無料・しつこい営業なし</p>
+
+<div id="q1" class="question">
+<p>Q1. お住まいタイプは？</p>
+<button onclick="next('house')">戸建て</button>
+<button onclick="next('apartment')">マンション</button>
+</div>
+
+<div id="q2" class="question" style="display:none;">
+<p>Q2. スマホキャリアは？</p>
+<button onclick="next('docomo')">ドコモ</button>
+<button onclick="next('au')">au</button>
+<button onclick="next('softbank')">ソフトバンク</button>
+<button onclick="next('other')">その他</button>
+</div>
+
+<div id="q3" class="question" style="display:none;">
+<p>Q3. 何を重視しますか？</p>
+<button onclick="next('speed')">速度</button>
+<button onclick="next('price')">料金</button>
+</div>
+
+<div id="result" class="result">
+<h2>診断結果</h2>
+<p id="recommend" style="font-size:20px; font-weight:bold;"></p>
+
+<p>
+✅ あなたに最適なプラン<br>
+✅ 今だけの限定キャンペーン適用可能
+</p>
+
+<p class="badge">LINE登録者限定</p>
+<p>
+最大キャッシュバック情報や
+最安プランを個別にご案内中！
+</p>
+
+<h3>＼無料で今すぐ確認／</h3>
+
+https://lin.ee/@556ycyrr
+
+<p>
+✅ エリア確認OK<br>
+✅ 最短1分返信<br>
+✅ 完全無料
+</p>
+
+<p style="font-size:12px; color:#666;">※無理な営業・電話は一切ありません</p>
+
+</div>
+
+</div>
+
+<script>
+let answers = {};
+let step = 1;
+
+function next(answer) {
+  answers['q'+step] = answer;
+  document.getElementById('q'+step).style.display='none';
+  step++;
+  if (step <= 3) {
+    document.getElementById('q'+step).style.display='block';
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('result').style.display='block';
+
+  let rec = '';
+
+  if (answers.q2 === 'au') {
+    rec = 'auひかり（スマホ割で最安）';
+  } else if (answers.q3 === 'speed' && answers.q1 === 'house') {
+    rec = 'NURO光（高速・戸建て最強）';
+  } else if (answers.q2 === 'softbank') {
+    rec = 'ソフトバンク光（セット割あり）';
+  } else {
+    rec = 'フレッツ光（全国対応・安定）';
+  }
+
+  document.getElementById('recommend').innerText = rec;
+}
+</script>
+
+</body>
+</html>
